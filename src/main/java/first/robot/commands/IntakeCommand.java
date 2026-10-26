@@ -1,0 +1,55 @@
+package first.robot.commands;
+
+import first.robot.config.IntakeConfig;
+import first.robot.subsystems.Intake;
+import org.wpilib.command2.Command;
+import org.wpilib.epilogue.Logged;
+
+@Logged
+public class IntakeCommand extends Command {
+  public static enum Position {
+    INTAKE,
+    OUTTAKE,
+    SLOW_I
+  }
+
+  private Intake subsystem;
+  private IntakeCommand.Position pose;
+
+  public IntakeCommand(Intake subsystem, IntakeCommand.Position pose) {
+    this.pose = pose;
+    this.subsystem = subsystem;
+
+    addRequirements(subsystem);
+  }
+
+  @Override
+  public void initialize() {
+    switch (pose) {
+      // runs intake
+      case INTAKE:
+        subsystem.intake(IntakeConfig.INTAKE_INTAKE_SPEED);
+        break;
+      // runs intake backwards to remove stuff
+      case OUTTAKE:
+        subsystem.outtake(IntakeConfig.INTAKE_OUTTAKE_SPEED);
+        break;
+      // slow intake for when shooting (might remove/ its not 100% neccessary)
+      case SLOW_I:
+        subsystem.intake(IntakeConfig.INTAKE_SLOW_SPEED);
+        break;
+      default:
+        break;
+    }
+  }
+
+  @Override
+  public void end(boolean interupted) {
+    subsystem.stop(); // i wonder what this does
+  }
+
+  @Override
+  public boolean isFinished() {
+    return false;
+  }
+}
