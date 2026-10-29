@@ -9,8 +9,7 @@ import org.wpilib.epilogue.Logged;
 public class IntakeCommand extends Command {
   public static enum Position {
     INTAKE,
-    OUTTAKE,
-    SLOW_I
+    OUTTAKE
   }
 
   private Intake subsystem;
@@ -26,17 +25,13 @@ public class IntakeCommand extends Command {
   @Override
   public void initialize() {
     switch (pose) {
-      // runs intake
+      // runs intake and stops it when it reaches a certain current draw
       case INTAKE:
         subsystem.intake(IntakeConfig.INTAKE_INTAKE_SPEED);
         break;
       // runs intake backwards to remove stuff
       case OUTTAKE:
         subsystem.outtake(IntakeConfig.INTAKE_OUTTAKE_SPEED);
-        break;
-      // slow intake for when shooting (might remove/ its not 100% neccessary)
-      case SLOW_I:
-        subsystem.intake(IntakeConfig.INTAKE_SLOW_SPEED);
         break;
       default:
         break;
@@ -50,6 +45,12 @@ public class IntakeCommand extends Command {
 
   @Override
   public boolean isFinished() {
-    return false;
+    // if the pose is intake return current draw >= current stopper
+    if (pose == Position.INTAKE) {
+      return subsystem.getCurrentDraw() >= IntakeConfig.INTAKE_CURRENT_LIMIT_STOP;
+    } else {
+      // return false and continue movin
+      return false;
+    }
   }
 }

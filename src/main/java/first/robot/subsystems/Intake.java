@@ -16,7 +16,7 @@ public class Intake extends SubsystemBase {
   public static String intakeState = "Stopped";
 
   public Intake() {
-    intake = new TalonFX(CANMappings.INTAKE_MOTOR_ID, null); // Fix
+    intake = new TalonFX(CANMappings.INTAKE_MOTOR_ID, CANMappings.mainCANBus); // Fix
     TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
     intakeConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     intakeConfig.CurrentLimits.StatorCurrentLimitEnable = true;
@@ -36,8 +36,6 @@ public class Intake extends SubsystemBase {
     intake.setControl(new VoltageOut(speed));
     if (speed == IntakeConfig.INTAKE_INTAKE_SPEED) {
       intakeState = "Intaking: Default";
-    } else if (speed == IntakeConfig.INTAKE_SLOW_SPEED) {
-      intakeState = "Intaking: Slow";
     } else {
       intakeState = "Intaking: Unknown";
     }
@@ -47,6 +45,10 @@ public class Intake extends SubsystemBase {
     speed = Math.abs(speed);
     intake.setControl(new VoltageOut(-speed));
     intakeState = "Outtaking";
+  }
+
+  public double getCurrentDraw() {
+    return intake.getStatorCurrent(true).getValueAsDouble();
   }
 
   public void stop() {

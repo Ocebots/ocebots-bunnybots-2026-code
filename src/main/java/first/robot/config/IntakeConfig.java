@@ -6,8 +6,10 @@ public class IntakeConfig {
   public static final double INTAKE_GEAR_RATIO = 1;
 
   // Set
-  public static final double INTAKE_INTAKE_SPEED = 10;
+  public static final double INTAKE_INTAKE_SPEED = 2;
 
-  public static final double INTAKE_OUTTAKE_SPEED = 4;
-  public static final double INTAKE_SLOW_SPEED = 3;
+  public static final double INTAKE_OUTTAKE_SPEED = 1;
+
+  public static final double INTAKE_CURRENT_LIMIT_STOP =
+      39; // Toggle stow right before cutoff this needs tuning but i tink it will work :D
 }
