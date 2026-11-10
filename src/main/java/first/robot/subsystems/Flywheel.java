@@ -1,13 +1,11 @@
 package first.robot.subsystems;
 
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
-
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import first.robot.config.CANMappings;
 import first.robot.config.FlywheelConfig;
-
 
 public class Flywheel extends SubsystemBase {
     protected TalonFX flywheel;
@@ -35,5 +33,27 @@ public class Flywheel extends SubsystemBase {
         flywheelConfig.Slot0.kA = FlywheelConfig.FLYWHEEL_A;
 
         flywheelConfig.Feedback.SensorToMechanismRatio = FlywheelConfig.FLYWHEEL_GEAR_RATIO;
+
+        flywheel.getConfigurator().apply(flywheelConfig);
+    }
+
+    public void spin(double speed) {
+        flywheel.setControl(new MotionMagicVelocityVoltage(speed).withSlot(0));
+        if (speed > 0) {
+            flywheelState = ("Spinning forward at " + speed + " velocity");
+        } else if (speed < 0) {
+            flywheelState = ("Spinning backwards at " + Math.abs(speed) + " velocity");
+        } else {
+            flywheelState = "Not Spinning";
+        }
+    }
+
+    public void zero() {
+        flywheel.setPosition(0.0);
+    }
+
+    public void stop() {
+        flywheel.stopMotor();
+        flywheelState = "Stopped";
     }
 }

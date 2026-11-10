@@ -106,3 +106,12 @@ wpi.java.configureTestTasks(test)
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
 }
+
+spotless {
+    java {
+        target("**/*.java")
+        targetExclude("**/build/**/*.java", "**/generated/**/*.java")
+        palantirJavaFormat('2.28.0')
+        removeUnusedImports()
+    }
+}

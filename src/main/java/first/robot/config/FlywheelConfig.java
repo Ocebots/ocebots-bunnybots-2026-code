@@ -6,7 +6,7 @@ public class FlywheelConfig {
 
     public static final double FLYWHEEL_GEAR_RATIO = 0; // Fix
 
-    public static final double FLYWHEEL_MAX_CRUISE_VELOCITY = 0;
+    public static final double FLYWHEEL_MAX_CRUISE_VELOCITY = 20;
     public static final double FLYWHEEL_TARGET_ACCELERATION = 0;
     public static final double FLYWHEEL_P = 0;
     public static final double FLYWHEEL_I = 0;
@@ -16,4 +16,7 @@ public class FlywheelConfig {
     public static final double FLYWHEEL_A = 0;
 
     public static final double FLYWHEEL_TOLERANCE = 0;
+
+    public static final double FLYWHEEL_SPEED_FACTOR =
+            0.5; // Change this value when editing speed (try to keep in the 0.0 to 1.0 range)
 }

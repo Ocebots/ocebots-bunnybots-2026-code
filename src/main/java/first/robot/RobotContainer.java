@@ -4,42 +4,45 @@
 
 package first.robot;
 
-import first.robot.commands.HopperCommand;
-import first.robot.commands.IntakeCommand;
-import first.robot.subsystems.Hopper;
-import first.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import first.robot.commands.FlywheelCommand;
+import first.robot.commands.HopperCommand;
+import first.robot.commands.IntakeCommand;
+import first.robot.subsystems.Flywheel;
+import first.robot.subsystems.Hopper;
+import first.robot.subsystems.Intake;
 
 public class RobotContainer {
-  private final Intake intake = new Intake();
-  private final Hopper hopper = new Hopper();
+    private final Intake intake = new Intake();
+    private final Hopper hopper = new Hopper();
+    private final Flywheel flywheel = new Flywheel();
 
-  private final CommandXboxController controller =
-      new CommandXboxController(0); // on port 0
+    private final CommandXboxController controller = new CommandXboxController(0); // on port 0
 
-  public RobotContainer() {
-    configureBindings();
-  }
+    public RobotContainer() {
+        configureBindings();
+    }
 
-  private void configureBindings() {
-    // fix ts
-    // Right Bumper = Intake ON/OFF toggle
-    controller
-        .rightBumper()
-        .toggleOnTrue(
-            Commands.sequence(
-                new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                new HopperCommand(hopper, intake, HopperCommand.Position.STOW)));
+    private void configureBindings() {
+        // Right Bumper = Intake ON/OFF toggle
+        controller
+                .rightBumper()
+                .toggleOnTrue(Commands.sequence(
+                        new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
+                        new HopperCommand(hopper, intake, HopperCommand.Position.STOW)));
+        // Y runs the outtake while held.
+        controller
+                .y()
+                .whileTrue(new IntakeCommand(
+                        intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
 
-    // Y runs the outtake while held.
-    controller
-        .y()
-        .whileTrue(new IntakeCommand(intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
-  }
+        controller.leftBumper().onTrue(new FlywheelCommand(flywheel, FlywheelCommand.Position.FORWARD));
+        controller.x().onTrue(new FlywheelCommand(flywheel, FlywheelCommand.Position.REVERSE)); // Reverse flywheel
+    }
 
-  public Command getAutonomousCommand() {
-    return null; // a put something here later
-  }
+    public Command getAutonomousCommand() {
+        return null; // a put something here later
+    }
 }
