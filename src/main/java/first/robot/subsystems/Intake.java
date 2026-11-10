@@ -1,0 +1,58 @@
+package first.robot.subsystems;
+
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.VoltageOut;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import first.robot.config.CANMappings;
+import first.robot.config.IntakeConfig;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.epilogue.Logged;
+
+@Logged
+public class Intake extends SubsystemBase {
+  protected TalonFX intake;
+  public static String intakeState = "Stopped";
+
+  public Intake() {
+    intake = new TalonFX(CANMappings.INTAKE_MOTOR_ID);
+    TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
+    intakeConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+    intakeConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+
+    intakeConfig.CurrentLimits.SupplyCurrentLimit = IntakeConfig.INTAKE_SUPPLY_CURRENT_LIMIT;
+    intakeConfig.CurrentLimits.StatorCurrentLimit = IntakeConfig.INTAKE_STATOR_CURRENT_LIMIT;
+
+    intakeConfig.Feedback.SensorToMechanismRatio = IntakeConfig.INTAKE_GEAR_RATIO;
+    intakeConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+    intakeConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+
+    intake.getConfigurator().apply(intakeConfig);
+  }
+
+  public void intake(double speed) {
+    speed = Math.abs(speed);
+    intake.setControl(new VoltageOut(speed));
+    if (speed == IntakeConfig.INTAKE_INTAKE_SPEED) {
+      intakeState = "Intaking: Default";
+    } else {
+      intakeState = "Intaking: Unknown";
+    }
+  }
+
+  public void outtake(double speed) {
+    speed = Math.abs(speed);
+    intake.setControl(new VoltageOut(-speed));
+    intakeState = "Outtaking";
+  }
+
+  public double getCurrentDraw() {
+    return intake.getStatorCurrent(true).getValueAsDouble();
+  }
+
+  public void stop() {
+    intake.stopMotor();
+    intakeState = "Stopped";
+  }
+}
