@@ -7,17 +7,21 @@ package first.robot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import first.robot.commands.FlywheelCommand;
-import first.robot.commands.HopperCommand;
+import first.robot.commands.DrivetrainCommand;
+import first.robot.commands.RollerCommand;
+import first.robot.commands.PivotCommand;
 import first.robot.commands.IntakeCommand;
-import first.robot.subsystems.Flywheel;
-import first.robot.subsystems.Hopper;
+import first.robot.config.TunerConstants;
+import first.robot.subsystems.CommandSwerveDrivetrain;
+import first.robot.subsystems.Roller;
+import first.robot.subsystems.Pivot;
 import first.robot.subsystems.Intake;
 
 public class RobotContainer {
     private final Intake intake = new Intake();
-    private final Hopper hopper = new Hopper();
-    private final Flywheel flywheel = new Flywheel();
+    private final Pivot pivot = new Pivot();
+    private final Roller roller = new Roller();
+    private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     private final CommandXboxController controller = new CommandXboxController(0); // on port 0
 
@@ -26,20 +30,30 @@ public class RobotContainer {
     }
 
     private void configureBindings() {
+
+        drivetrain.setDefaultCommand(new DrivetrainCommand(
+                drivetrain,
+                DrivetrainCommand.Position.TELEOP,
+                controller::getLeftX,
+                controller::getLeftY,
+                controller::getRightX));
+
         // Right Bumper = Intake ON/OFF toggle
         controller
                 .rightBumper()
                 .toggleOnTrue(Commands.sequence(
                         new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                        new HopperCommand(hopper, intake, HopperCommand.Position.STOW)));
+                        new PivotCommand(pivot, intake, PivotCommand.Position.STOW)));
         // Y runs the outtake while held.
         controller
                 .y()
                 .whileTrue(new IntakeCommand(
                         intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
 
-        controller.leftBumper().onTrue(new FlywheelCommand(flywheel, FlywheelCommand.Position.FORWARD));
-        controller.x().onTrue(new FlywheelCommand(flywheel, FlywheelCommand.Position.REVERSE)); // Reverse flywheel
+        controller.leftBumper().onTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
+        controller.x().onTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
+        // finish this later when actual drive code type shit controller.back().onTrue(Commands.runOnce(drivetrain::zeroPidgeon))
+        controller.a().onTrue(Commands.runOnce(pivot::zero));
     }
 
     public Command getAutonomousCommand() {

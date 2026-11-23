@@ -1,20 +1,20 @@
 package first.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import first.robot.config.FlywheelConfig;
-import first.robot.subsystems.Flywheel;
+import first.robot.config.RollerConfig;
+import first.robot.subsystems.Roller;
 
-public class FlywheelCommand extends Command {
+public class RollerCommand extends Command {
 
     public enum Position {
         FORWARD,
         REVERSE
     }
 
-    private Flywheel subsystem;
-    private FlywheelCommand.Position pose;
+    private Roller subsystem;
+    private RollerCommand.Position pose;
 
-    public FlywheelCommand(Flywheel subsystem, FlywheelCommand.Position pose) {
+    public RollerCommand(Roller subsystem, RollerCommand.Position pose) {
         this.subsystem = subsystem;
         this.pose = pose;
 
@@ -25,10 +25,10 @@ public class FlywheelCommand extends Command {
     public void initialize() {
         switch (pose) {
             case FORWARD:
-                subsystem.spin(FlywheelConfig.FLYWHEEL_MAX_CRUISE_VELOCITY * FlywheelConfig.FLYWHEEL_SPEED_FACTOR);
+                subsystem.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
                 break;
             case REVERSE:
-                subsystem.spin(-FlywheelConfig.FLYWHEEL_MAX_CRUISE_VELOCITY * FlywheelConfig.FLYWHEEL_SPEED_FACTOR);
+                subsystem.spin(-RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
             default:
                 break;
         }

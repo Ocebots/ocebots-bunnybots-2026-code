@@ -5,7 +5,7 @@ public class CANMappings {
 
     public static final int INTAKE_MOTOR_ID = 0;
 
-    public static final int HOPPER_MOTOR_ID = 1;
+    public static final int PIVOT_MOTOR_ID = 1;
 
-    public static final int FLYWHEEL_MOTOR_ID = 2;
+    public static final int ROLLER_MOTOR_ID = 2;
 }

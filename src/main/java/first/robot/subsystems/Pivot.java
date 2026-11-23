@@ -8,39 +8,35 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import first.robot.config.CANMappings;
-import first.robot.config.HopperConfig;
+import first.robot.config.PivotConfig;
 
 @Logged
-public class Hopper extends SubsystemBase {
+public class Pivot extends SubsystemBase {
     protected TalonFX hopper;
     public static String hopperState = "None";
 
-    public Hopper() {
-        hopper = new TalonFX(CANMappings.HOPPER_MOTOR_ID);
+    public Pivot() {
+        hopper = new TalonFX(CANMappings.PIVOT_MOTOR_ID);
 
         TalonFXConfiguration hopperConfig = new TalonFXConfiguration();
 
         hopperConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         hopperConfig.CurrentLimits.StatorCurrentLimitEnable = true;
-        hopperConfig.CurrentLimits.StatorCurrentLimit = HopperConfig.HOPPER_STATOR_CURRENT_LIMIT;
+        hopperConfig.CurrentLimits.StatorCurrentLimit = PivotConfig.PIVOT_STATOR_CURRENT_LIMIT;
 
-        hopperConfig.CurrentLimits.SupplyCurrentLimit = HopperConfig.HOPPER_SUPPLY_CURRENT_LIMIT;
+        hopperConfig.CurrentLimits.SupplyCurrentLimit = PivotConfig.PIVOT_SUPPLY_CURRENT_LIMIT;
 
-        hopperConfig.MotionMagic.MotionMagicCruiseVelocity = HopperConfig.HOPPER_MAX_CRUISE_VELOCITY;
-        hopperConfig.MotionMagic.MotionMagicAcceleration = HopperConfig.HOPPER_TARGET_ACCELERATION;
+        hopperConfig.MotionMagic.MotionMagicCruiseVelocity = PivotConfig.PIVOT_MAX_CRUISE_VELOCITY;
+        hopperConfig.MotionMagic.MotionMagicAcceleration = PivotConfig.PIVOT_TARGET_ACCELERATION;
 
-        hopperConfig.Slot0.kP = HopperConfig.HOPPER_P;
-        hopperConfig.Slot0.kI = HopperConfig.HOPPER_I;
-        hopperConfig.Slot0.kD = HopperConfig.HOPPER_D;
-        hopperConfig.Slot0.kS = HopperConfig.HOPPER_S;
-        hopperConfig.Slot0.kV = HopperConfig.HOPPER_V;
-        hopperConfig.Slot0.kA = HopperConfig.HOPPER_A;
+        hopperConfig.Slot0.kP = PivotConfig.PIVOT_P;
+        hopperConfig.Slot0.kI = PivotConfig.PIVOT_I;
+        hopperConfig.Slot0.kD = PivotConfig.PIVOT_D;
+        hopperConfig.Slot0.kS = PivotConfig.PIVOT_S;
+        hopperConfig.Slot0.kV = PivotConfig.PIVOT_V;
+        hopperConfig.Slot0.kA = PivotConfig.PIVOT_A;
 
-        hopperConfig.Slot1.kP = HopperConfig.SLOW_HOPPER_P;
-        hopperConfig.Slot1.kI = HopperConfig.SLOW_HOPPER_I;
-        hopperConfig.Slot1.kD = HopperConfig.SLOW_HOPPER_D;
-
-        hopperConfig.Feedback.SensorToMechanismRatio = HopperConfig.HOPPER_GEAR_RATIO;
+        hopperConfig.Feedback.SensorToMechanismRatio = PivotConfig.PIVOT_GEAR_RATIO;
 
         hopperConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
@@ -52,9 +48,9 @@ public class Hopper extends SubsystemBase {
     public void move(double rotation) {
         // lots o loggin
         hopper.setControl(new MotionMagicVoltage(rotation).withSlot(0));
-        if (rotation == HopperConfig.HOPPER_EXTEND_ROTATION) {
+        if (rotation == PivotConfig.PIVOT_EXTEND_ROTATION) {
             hopperState = "Move: Extending";
-        } else if (rotation == HopperConfig.HOPPER_RETRACT_ROTATION) {
+        } else if (rotation == PivotConfig.PIVOT_RETRACT_ROTATION) {
             hopperState = "Move: Retracting";
         } else {
             hopperState = "Move: Unknown";
@@ -86,19 +82,19 @@ public class Hopper extends SubsystemBase {
 
     public void toggleExtend() {
         if (extended) {
-            move(HopperConfig.HOPPER_RETRACT_ROTATION);
+            move(PivotConfig.PIVOT_RETRACT_ROTATION);
             extended = false;
         } else {
-            move(HopperConfig.HOPPER_EXTEND_ROTATION);
+            move(PivotConfig.PIVOT_EXTEND_ROTATION);
             extended = true;
         }
     }
 
     public boolean atPosition(double target) {
-        return Math.abs(getPosition() - Math.abs(target)) <= HopperConfig.HOPPER_TOLERANCE;
+        return Math.abs(getPosition() - Math.abs(target)) <= PivotConfig.PIVOT_TOLERANCE;
     }
 
     public boolean isRetractedByPosition() {
-        return getPosition() < HopperConfig.HOPPER_RETRACT_FOR_NEUTRAL_MODE_ROTATION;
+        return getPosition() < PivotConfig.PIVOT_RETRACT_FOR_NEUTRAL_MODE_ROTATION;
     }
 }
