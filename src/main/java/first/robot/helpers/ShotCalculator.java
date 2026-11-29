@@ -9,10 +9,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import first.robot.config.RollerConfig;
 import java.util.Optional;
 
-
 // NOTE THIS WILL GET REMOVED WHEN PLACEHOLDER DRIVETRAIN CODE IS TAKEN OUT
-
-
 
 public class ShotCalculator {
     /* Calculation Methods */

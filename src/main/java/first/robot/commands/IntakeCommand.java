@@ -15,6 +15,8 @@ public class IntakeCommand extends Command {
     private Intake subsystem;
     private IntakeCommand.Position pose;
 
+    public static String intakeState = "Stopped";
+
     public IntakeCommand(Intake subsystem, IntakeCommand.Position pose) {
         this.pose = pose;
         this.subsystem = subsystem;
@@ -28,10 +30,12 @@ public class IntakeCommand extends Command {
                 // runs intake and stops it when it reaches a certain current draw
             case INTAKE:
                 subsystem.intake(IntakeConfig.INTAKE_INTAKE_SPEED);
+                intakeState = "Outtaking";
                 break;
                 // runs intake backwards to remove stuff
             case OUTTAKE:
                 subsystem.outtake(IntakeConfig.INTAKE_OUTTAKE_SPEED);
+                intakeState = "Outtaking";
                 break;
             default:
                 break;

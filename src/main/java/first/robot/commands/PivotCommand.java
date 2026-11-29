@@ -3,10 +3,10 @@ package first.robot.commands;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import first.robot.config.PivotConfig;
 import first.robot.config.IntakeConfig;
-import first.robot.subsystems.Pivot;
+import first.robot.config.PivotConfig;
 import first.robot.subsystems.Intake;
+import first.robot.subsystems.Pivot;
 
 @Logged
 public class PivotCommand extends Command {
@@ -20,6 +20,8 @@ public class PivotCommand extends Command {
     private Intake intake;
     private PivotCommand.Position pose;
     private Command stow;
+
+    public static String pivotState = "Stopped";
 
     public PivotCommand(Pivot subsystem, PivotCommand.Position pose) {
         this(subsystem, null, pose);
@@ -52,11 +54,14 @@ public class PivotCommand extends Command {
         switch (pose) {
             case EXTEND:
                 subsystem.move(PivotConfig.PIVOT_EXTEND_ROTATION);
+                pivotState = "Extending";
                 break;
             case RETRACT:
                 subsystem.move(PivotConfig.PIVOT_RETRACT_ROTATION);
+                pivotState = "Retracting";
                 break;
             case STOW:
+                pivotState = "Stowing";
                 stow.initialize(); // run the stow sequence when on position STOW
                 break;
 

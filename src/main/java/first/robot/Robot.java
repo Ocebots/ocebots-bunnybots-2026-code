@@ -4,23 +4,48 @@
 
 package first.robot;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.networktables.StructPublisher;
+import edu.wpi.first.wpilibj.DataLogManager;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import first.robot.commands.DrivetrainCommand;
+import first.robot.commands.IntakeCommand;
+import first.robot.commands.PivotCommand;
+import first.robot.commands.RollerCommand;
+import first.robot.subsystems.CommandSwerveDrivetrain;
 
 public class Robot extends TimedRobot {
 
     private Command autonomousCommand;
-
+    private Pose2d robotPose = new Pose2d();
     private final RobotContainer robotContainer;
+    private final CommandSwerveDrivetrain drivetrain;
+    StructPublisher<Pose2d> publisher = NetworkTableInstance.getDefault()
+            .getStructTopic("Robot Pose", Pose2d.struct)
+            .publish();
+    Field2d field = new Field2d();
 
     public Robot() {
         robotContainer = new RobotContainer();
+        drivetrain = robotContainer.getDrivetrain();
+        DataLogManager.start();
+        DriverStation.startDataLog(DataLogManager.getLog());
     }
 
     @Override
     public void robotPeriodic() {
         CommandScheduler.getInstance().run();
+        SmartDashboard.putString("Roller State", RollerCommand.rollerState);
+        SmartDashboard.putString("Drivetrain State", DrivetrainCommand.drivetrainState);
+        SmartDashboard.putString("Pivot State", PivotCommand.pivotState);
+        SmartDashboard.putString("Intake State", IntakeCommand.intakeState);
+        // SmartDashboard.putNumber("Gyro YAW", drivetrain.getPidgeon2().getRotation2D().getDegrees());
     }
 
     @Override

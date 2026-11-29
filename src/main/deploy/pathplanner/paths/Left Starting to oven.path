@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.0,
-        "y": 7.0
+        "x": 1.3530143926511584,
+        "y": 6.664709079115754
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.0,
-        "y": 7.0
+        "x": 0.9162983951024046,
+        "y": 5.837992204960735
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.0,
-        "y": 6.0
+        "x": 0.5760994985132916,
+        "y": 3.232
       },
       "prevControl": {
-        "x": 3.0,
-        "y": 6.0
+        "x": 0.5779855179971356,
+        "y": 2.956902459432091
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,10 +42,10 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "RED Starting to oven paths",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

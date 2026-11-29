@@ -4,28 +4,47 @@
 
 package first.robot;
 
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import first.robot.commands.DrivetrainCommand;
-import first.robot.commands.RollerCommand;
-import first.robot.commands.PivotCommand;
 import first.robot.commands.IntakeCommand;
+import first.robot.commands.PivotCommand;
+import first.robot.commands.RollerCommand;
+import first.robot.config.RollerConfig;
 import first.robot.config.TunerConstants;
 import first.robot.subsystems.CommandSwerveDrivetrain;
-import first.robot.subsystems.Roller;
-import first.robot.subsystems.Pivot;
 import first.robot.subsystems.Intake;
+import first.robot.subsystems.Pivot;
+import first.robot.subsystems.Roller;
 
 public class RobotContainer {
     private final Intake intake = new Intake();
     private final Pivot pivot = new Pivot();
     private final Roller roller = new Roller();
     private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
-
     private final CommandXboxController controller = new CommandXboxController(0); // on port 0
+    private final SendableChooser<Command> autoChooser;
 
     public RobotContainer() {
+
+        NamedCommands.registerCommand(
+                "intake",
+                Commands.sequence(
+                        new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
+                        new PivotCommand(pivot, intake, PivotCommand.Position.STOW),
+                        Commands.run(() -> System.out.println("Intaking"))));
+        NamedCommands.registerCommand(
+                "rollerPurge",
+                Commands.runOnce(() -> roller.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY), roller)
+                        .alongWith(Commands.run(() -> System.out.println("Roller Purging"))));
+        autoChooser = AutoBuilder.buildAutoChooser();
+        SmartDashboard.putData("Auto Mode", autoChooser);
+
         configureBindings();
     }
 
@@ -52,11 +71,16 @@ public class RobotContainer {
 
         controller.leftBumper().onTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
         controller.x().onTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
-        // finish this later when actual drive code type shit controller.back().onTrue(Commands.runOnce(drivetrain::zeroPidgeon))
+        // finish this later when actual drive code type shit
+        // controller.back().onTrue(Commands.runOnce(drivetrain::zeroPidgeon))
         controller.a().onTrue(Commands.runOnce(pivot::zero));
     }
 
     public Command getAutonomousCommand() {
-        return null; // a put something here later
+        return autoChooser.getSelected();
+    }
+
+    public CommandSwerveDrivetrain getDrivetrain() {
+        return drivetrain;
     }
 }

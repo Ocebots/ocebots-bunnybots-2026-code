@@ -14,6 +14,8 @@ public class RollerCommand extends Command {
     private Roller subsystem;
     private RollerCommand.Position pose;
 
+    public static String rollerState = "Stopped";
+
     public RollerCommand(Roller subsystem, RollerCommand.Position pose) {
         this.subsystem = subsystem;
         this.pose = pose;
@@ -26,9 +28,11 @@ public class RollerCommand extends Command {
         switch (pose) {
             case FORWARD:
                 subsystem.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
+                rollerState = "Forward";
                 break;
             case REVERSE:
                 subsystem.spin(-RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
+                rollerState = "Reverse";
             default:
                 break;
         }
