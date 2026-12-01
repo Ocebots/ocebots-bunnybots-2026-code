@@ -26,6 +26,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import first.robot.config.TunerConstants.TunerSwerveDrivetrain;
+
 import java.util.Optional;
 import java.util.function.Supplier;
 import org.photonvision.PhotonPoseEstimator;
@@ -378,5 +379,20 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     public void setPose(Pose2d pose) {
         this.resetPose(pose);
     }
-    ;
+
+    public static Rotation2d calculatePigeonZero() {
+    Optional<DriverStation.Alliance> alliance = DriverStation.getAlliance();
+    if (alliance.isPresent()) {
+      if (alliance.get() == DriverStation.Alliance.Blue) {
+        return Rotation2d.kZero;
+      } else if (alliance.get() == DriverStation.Alliance.Red) {
+        return Rotation2d.k180deg;
+      }
+    }
+    return Rotation2d.kZero;
+  }
+
+    public void zeroPigeon() {
+        this.resetRotation(calculatePigeonZero());
+    }
 }

@@ -30,7 +30,7 @@ public class IntakeCommand extends Command {
                 // runs intake and stops it when it reaches a certain current draw
             case INTAKE:
                 subsystem.intake(IntakeConfig.INTAKE_INTAKE_SPEED);
-                intakeState = "Outtaking";
+                intakeState = "Intaking";
                 break;
                 // runs intake backwards to remove stuff
             case OUTTAKE:
@@ -43,18 +43,17 @@ public class IntakeCommand extends Command {
     }
 
     @Override
-    public void end(boolean interupted) {
+    public void end(boolean interrupted) {
         subsystem.stop(); // i wonder what this does
     }
 
     @Override
     public boolean isFinished() {
-        // if the pose is intake return current draw >= current stopper
-        if (pose == Position.INTAKE) {
-            return subsystem.getCurrentDraw() >= IntakeConfig.INTAKE_CURRENT_LIMIT_STOP;
-        } else {
-            // return false and continue movin
-            return false;
+        switch (pose) {
+            case INTAKE:
+                return subsystem.getCurrentDraw() >= IntakeConfig.INTAKE_CURRENT_LIMIT_STOP;
+            default:
+                return false;
         }
     }
 }

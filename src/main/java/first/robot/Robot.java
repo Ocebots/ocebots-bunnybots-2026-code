@@ -4,6 +4,8 @@
 
 package first.robot;
 
+import edu.wpi.first.epilogue.Epilogue;
+import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructPublisher;
@@ -20,6 +22,7 @@ import first.robot.commands.PivotCommand;
 import first.robot.commands.RollerCommand;
 import first.robot.subsystems.CommandSwerveDrivetrain;
 
+@Logged
 public class Robot extends TimedRobot {
 
     private Command autonomousCommand;
@@ -34,6 +37,7 @@ public class Robot extends TimedRobot {
     public Robot() {
         robotContainer = new RobotContainer();
         drivetrain = robotContainer.getDrivetrain();
+        Epilogue.bind(this);
         DataLogManager.start();
         DriverStation.startDataLog(DataLogManager.getLog());
     }
@@ -45,7 +49,11 @@ public class Robot extends TimedRobot {
         SmartDashboard.putString("Drivetrain State", DrivetrainCommand.drivetrainState);
         SmartDashboard.putString("Pivot State", PivotCommand.pivotState);
         SmartDashboard.putString("Intake State", IntakeCommand.intakeState);
-        // SmartDashboard.putNumber("Gyro YAW", drivetrain.getPidgeon2().getRotation2D().getDegrees());
+        SmartDashboard.putNumber("Gyro YAW", drivetrain.getPigeon2().getRotation2d().getDegrees());
+        robotPose = drivetrain.getState().Pose;
+        publisher.set(robotPose);
+        field.setRobotPose(robotPose);
+        SmartDashboard.putData("Field", field);
     }
 
     @Override

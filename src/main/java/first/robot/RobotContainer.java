@@ -6,6 +6,7 @@ package first.robot;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -22,6 +23,7 @@ import first.robot.subsystems.Intake;
 import first.robot.subsystems.Pivot;
 import first.robot.subsystems.Roller;
 
+@Logged
 public class RobotContainer {
     private final Intake intake = new Intake();
     private final Pivot pivot = new Pivot();
@@ -36,10 +38,10 @@ public class RobotContainer {
                 "intake",
                 Commands.sequence(
                         new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                        new PivotCommand(pivot, intake, PivotCommand.Position.STOW),
+                        new PivotCommand(pivot, PivotCommand.Position.RETRACT),
                         Commands.run(() -> System.out.println("Intaking"))));
         NamedCommands.registerCommand(
-                "rollerPurge",
+                "RollerPurge",
                 Commands.runOnce(() -> roller.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY), roller)
                         .alongWith(Commands.run(() -> System.out.println("Roller Purging"))));
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -62,17 +64,16 @@ public class RobotContainer {
                 .rightBumper()
                 .toggleOnTrue(Commands.sequence(
                         new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                        new PivotCommand(pivot, intake, PivotCommand.Position.STOW)));
+                        new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
         // Y runs the outtake while held.
         controller
                 .y()
                 .whileTrue(new IntakeCommand(
                         intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
 
-        controller.leftBumper().onTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
-        controller.x().onTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
-        // finish this later when actual drive code type shit
-        // controller.back().onTrue(Commands.runOnce(drivetrain::zeroPidgeon))
+        controller.leftBumper().whileTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
+        controller.x().whileTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
+        controller.back().onTrue(Commands.runOnce(drivetrain::zeroPigeon));
         controller.a().onTrue(Commands.runOnce(pivot::zero));
     }
 

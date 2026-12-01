@@ -2,6 +2,7 @@ package first.robot.subsystems;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
+import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import first.robot.config.CANMappings;
@@ -38,11 +39,11 @@ public class Roller extends SubsystemBase {
     }
 
     public void spin(double speed) {
-        roller.setControl(new MotionMagicVelocityVoltage(speed).withSlot(0));
+        roller.setControl(new VoltageOut(RollerConfig.ROLLER_SPIN_SPEED));
         if (speed > 0) {
-            rollerState = ("Spinning forward at " + speed + " velocity");
+            rollerState = ("Spinning forward");
         } else if (speed < 0) {
-            rollerState = ("Spinning backwards at " + Math.abs(speed) + " velocity");
+            rollerState = ("Spinning backwards");
         } else {
             rollerState = "Not Spinning";
         }
