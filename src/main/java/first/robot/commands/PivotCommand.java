@@ -2,17 +2,15 @@ package first.robot.commands;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import first.robot.config.IntakeConfig;
 import first.robot.config.PivotConfig;
-import first.robot.subsystems.Intake;
 import first.robot.subsystems.Pivot;
 
 @Logged
 public class PivotCommand extends Command {
     public enum Position {
         EXTEND,
-        RETRACT
+        RETRACT,
+        INTAKE
     }
 
     private Pivot subsystem;
@@ -38,28 +36,26 @@ public class PivotCommand extends Command {
                 subsystem.move(PivotConfig.PIVOT_RETRACT_ROTATION);
                 pivotState = "Retracting";
                 break;
+            case INTAKE:
+                subsystem.move(PivotConfig.PIVOT_INTAKE_ROTATION);
             default:
                 break;
         }
     }
 
     @Override
-    public void execute() {
-    }
+    public void execute() {}
 
     @Override
     public boolean isFinished() {
         switch (pose) {
             case EXTEND:
-                if (subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION))
-                    return true;
+                if (subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION)) return true;
             case RETRACT:
-                if (subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION))
-                    return true;
+                if (subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION)) return true;
             default:
                 return false;
         }
-            
     }
 
     @Override

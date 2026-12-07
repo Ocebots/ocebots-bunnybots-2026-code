@@ -22,6 +22,7 @@ public class PivotConfig {
 
     // Set
     public static final double PIVOT_EXTEND_ROTATION = 0;
-    public static final double PIVOT_RETRACT_ROTATION = 0.26;
+    public static final double PIVOT_RETRACT_ROTATION = 0;
+    public static final double PIVOT_INTAKE_ROTATION = 0;
     public static final double PIVOT_RETRACT_FOR_NEUTRAL_MODE_ROTATION = 0.22;
 }

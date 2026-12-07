@@ -49,7 +49,8 @@ public class Robot extends TimedRobot {
         SmartDashboard.putString("Drivetrain State", DrivetrainCommand.drivetrainState);
         SmartDashboard.putString("Pivot State", PivotCommand.pivotState);
         SmartDashboard.putString("Intake State", IntakeCommand.intakeState);
-        SmartDashboard.putNumber("Gyro YAW", drivetrain.getPigeon2().getRotation2d().getDegrees());
+        SmartDashboard.putNumber(
+                "Gyro YAW", drivetrain.getPigeon2().getRotation2d().getDegrees());
         robotPose = drivetrain.getState().Pose;
         publisher.set(robotPose);
         field.setRobotPose(robotPose);

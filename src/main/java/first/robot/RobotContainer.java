@@ -75,6 +75,12 @@ public class RobotContainer {
         controller.x().whileTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
         controller.back().onTrue(Commands.runOnce(drivetrain::zeroPigeon));
         controller.a().onTrue(Commands.runOnce(pivot::zero));
+        // Right Trigger - Roller Box Thingy Intake
+        controller
+                .leftTrigger()
+                .whileTrue(Commands.parallel(
+                        new IntakeCommand(intake, IntakeCommand.Position.OUTTAKE),
+                        new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
     }
 
     public Command getAutonomousCommand() {

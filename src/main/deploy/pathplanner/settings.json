@@ -9,6 +9,7 @@
     "RED Starting to oven paths"
   ],
   "autoFolders": [
+    "Blue",
     "Red"
   ],
   "defaultMaxVel": 3.0,
