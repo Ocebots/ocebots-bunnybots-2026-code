@@ -3,6 +3,7 @@ package first.robot.subsystems;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import first.robot.config.CANMappings;
 import first.robot.config.RollerConfig;
@@ -32,13 +33,15 @@ public class Roller extends SubsystemBase {
         rollerConfig.Slot0.kV = RollerConfig.ROLLER_V;
         rollerConfig.Slot0.kA = RollerConfig.ROLLER_A;
 
+        rollerConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+
         rollerConfig.Feedback.SensorToMechanismRatio = RollerConfig.ROLLER_GEAR_RATIO;
 
         roller.getConfigurator().apply(rollerConfig);
     }
 
     public void spin(double speed) {
-        roller.setControl(new VoltageOut(RollerConfig.ROLLER_SPIN_SPEED));
+        roller.setControl(new VoltageOut(speed));
         if (speed > 0) {
             rollerState = ("Spinning forward");
         } else if (speed < 0) {

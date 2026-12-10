@@ -396,35 +396,35 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         this.resetRotation(calculatePigeonZero());
     }
 
-    public TalonFX LeftDrive() {
+    public TalonFX FrontLeftDrive() {
         return getModule(0).getDriveMotor();
     }
 
-    public TalonFX getFrontLeftSteerMotor() {
+    public TalonFX FrontLeftSteer() {
         return getModule(0).getSteerMotor();
     }
 
-    public TalonFX getFrontRightDriveMotor() {
+    public TalonFX FrontRightDrive() {
         return getModule(1).getDriveMotor();
     }
 
-    public TalonFX getFrontRightSteerMotor() {
+    public TalonFX FrontRightSteer() {
         return getModule(1).getSteerMotor();
     }
 
-    public TalonFX getBackLeftDriveMotor() {
+    public TalonFX BackLeftDrive() {
         return getModule(2).getDriveMotor();
     }
 
-    public TalonFX getBackLeftSteerMotor() {
+    public TalonFX BackLeftSteer() {
         return getModule(2).getSteerMotor();
     }
 
-    public TalonFX getBackRightDriveMotor() {
+    public TalonFX BackRightDrive() {
         return getModule(3).getDriveMotor();
     }
 
-    public TalonFX getBackRightSteerMotor() {
+    public TalonFX BackRightSteer() {
         return getModule(3).getSteerMotor();
     }
 }

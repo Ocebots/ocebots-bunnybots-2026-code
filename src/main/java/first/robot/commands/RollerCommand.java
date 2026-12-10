@@ -27,11 +27,11 @@ public class RollerCommand extends Command {
     public void initialize() {
         switch (pose) {
             case FORWARD:
-                subsystem.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
+                subsystem.spin(RollerConfig.ROLLER_SPIN_SPEED);
                 rollerState = "Forward";
                 break;
             case REVERSE:
-                subsystem.spin(-RollerConfig.ROLLER_MAX_CRUISE_VELOCITY);
+                subsystem.spin(-RollerConfig.ROLLER_SPIN_SPEED);
                 rollerState = "Reverse";
             default:
                 break;

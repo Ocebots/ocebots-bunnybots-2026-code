@@ -57,7 +57,6 @@ public class PivotCommand extends Command {
                 return false;
         }
     }
-
     @Override
     public void end(boolean interrupted) {
         subsystem.stop();

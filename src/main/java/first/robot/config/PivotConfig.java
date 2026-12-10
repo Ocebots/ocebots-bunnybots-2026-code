@@ -8,9 +8,9 @@ public class PivotConfig {
     // Planetaries 4:1 * 5:1 * (84t / 32t) = 52.5
     public static final double PIVOT_GEAR_RATIO = 52.5;
 
-    public static final double PIVOT_MAX_CRUISE_VELOCITY = 0;
+    public static final double PIVOT_MAX_CRUISE_VELOCITY = 3000;
     public static final double PIVOT_TARGET_ACCELERATION = 1.25;
-    public static final double PIVOT_P = 0;
+    public static final double PIVOT_P = 35;
     public static final double PIVOT_I = 0;
     public static final double PIVOT_D = 0;
     public static final double PIVOT_S = 0;
@@ -21,8 +21,8 @@ public class PivotConfig {
     public static final double PIVOT_TOLERANCE = 0.007;
 
     // Set
-    public static final double PIVOT_EXTEND_ROTATION = 0;
+    public static final double PIVOT_EXTEND_ROTATION = -0.33;
     public static final double PIVOT_RETRACT_ROTATION = 0;
-    public static final double PIVOT_INTAKE_ROTATION = 0;
+    public static final double PIVOT_INTAKE_ROTATION = -0.1;
     public static final double PIVOT_RETRACT_FOR_NEUTRAL_MODE_ROTATION = 0.22;
 }

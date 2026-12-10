@@ -48,6 +48,7 @@ public class Pivot extends SubsystemBase {
     public void move(double rotation) {
         // lots o loggin
         pivot.setControl(new MotionMagicVoltage(rotation).withSlot(0));
+        System.out.println(rotation);
         if (rotation == PivotConfig.PIVOT_EXTEND_ROTATION) {
             pivotState = "Move: Extending";
         } else if (rotation == PivotConfig.PIVOT_RETRACT_ROTATION) {
@@ -89,8 +90,8 @@ public class Pivot extends SubsystemBase {
             extended = true;
         }
     }
-
+    @Logged
     public boolean atPosition(double target) {
-        return Math.abs(getPosition() - Math.abs(target)) <= PivotConfig.PIVOT_TOLERANCE;
+        return Math.abs(getPosition() - target) <= PivotConfig.PIVOT_TOLERANCE;
     }
 }
