@@ -90,7 +90,7 @@ public class Pivot extends SubsystemBase {
             extended = true;
         }
     }
-    @Logged
+
     public boolean atPosition(double target) {
         return Math.abs(getPosition() - target) <= PivotConfig.PIVOT_TOLERANCE;
     }

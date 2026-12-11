@@ -50,13 +50,16 @@ public class PivotCommand extends Command {
     public boolean isFinished() {
         switch (pose) {
             case EXTEND:
-                if (subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION)) return true;
+                if (subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION))
+                    ;
             case RETRACT:
-                if (subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION)) return true;
+                if (subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION))
+                    ;
             default:
                 return false;
         }
     }
+
     @Override
     public void end(boolean interrupted) {
         subsystem.stop();
