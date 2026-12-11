@@ -59,24 +59,39 @@ public class RobotContainer {
                 controller::getLeftY,
                 controller::getRightX));
 
-        // Right Bumper = Intake ON/OFF toggle
+        // Right Bumper = Intake ON/OFF toggle, then retracts pivot
         controller
-                .rightBumper()
-                .toggleOnTrue(Commands.sequence(
-                        new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                        new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
+            .rightBumper()
+            .toggleOnTrue(Commands.sequence(
+                new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
+                new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
+
         // Y runs the outtake while held.
         controller
-                .y()
-                .whileTrue(new IntakeCommand(
-                        intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
+            .y()
+            .whileTrue(new IntakeCommand(
+                intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
 
+        // Left Trigger runs the roller forward while held
         controller.leftTrigger().whileTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
+
+        // X runs the roller in reverse while held
         controller.x().whileTrue(new RollerCommand(roller, RollerCommand.Position.REVERSE)); // Reverse flywheel
+
+        // Back button resets the Pigeon gyro heading to zero
         controller.back().onTrue(Commands.runOnce(drivetrain::zeroPigeon));
+
+        // A button resets the pivot encoder to zero
         controller.a().onTrue(Commands.runOnce(pivot::zero));
 
+        // Left Bumper = Extend pivot HOLD
         controller.leftBumper().toggleOnTrue(new PivotCommand(pivot, PivotCommand.Position.EXTEND));
+
+        // Right Trigger = Carrot Box Intake
+        controller.rightTrigger().toggleOnTrue(Commands.parallel(
+            new PivotCommand(pivot, PivotCommand.Position.INTAKE),
+            new IntakeCommand(intake, IntakeCommand.Position.OUTTAKE)));
+
     }
 
     public Command getAutonomousCommand() {

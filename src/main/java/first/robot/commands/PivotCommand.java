@@ -38,6 +38,8 @@ public class PivotCommand extends Command {
                 break;
             case INTAKE:
                 subsystem.move(PivotConfig.PIVOT_INTAKE_ROTATION);
+                pivotState = "Intaking";
+                break;
             default:
                 break;
         }
@@ -50,11 +52,11 @@ public class PivotCommand extends Command {
     public boolean isFinished() {
         switch (pose) {
             case EXTEND:
-                if (subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION))
-                    ;
+                return subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION);
             case RETRACT:
-                if (subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION))
-                    ;
+                 return subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION);
+            case INTAKE:
+                return subsystem.atPosition(PivotConfig.PIVOT_INTAKE_ROTATION);
             default:
                 return false;
         }
