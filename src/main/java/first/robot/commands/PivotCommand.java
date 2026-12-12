@@ -54,7 +54,7 @@ public class PivotCommand extends Command {
             case EXTEND:
                 return subsystem.atPosition(PivotConfig.PIVOT_EXTEND_ROTATION);
             case RETRACT:
-                 return subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION);
+                return subsystem.atPosition(PivotConfig.PIVOT_RETRACT_ROTATION);
             case INTAKE:
                 return subsystem.atPosition(PivotConfig.PIVOT_INTAKE_ROTATION);
             default:

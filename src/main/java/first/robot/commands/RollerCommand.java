@@ -34,6 +34,7 @@ public class RollerCommand extends Command {
                 subsystem.spin(-RollerConfig.ROLLER_SPIN_SPEED);
                 rollerState = "Reverse";
             default:
+                rollerState = "Stopped";
                 break;
         }
     }

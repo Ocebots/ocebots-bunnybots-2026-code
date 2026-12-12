@@ -16,7 +16,6 @@ import first.robot.commands.DrivetrainCommand;
 import first.robot.commands.IntakeCommand;
 import first.robot.commands.PivotCommand;
 import first.robot.commands.RollerCommand;
-import first.robot.config.RollerConfig;
 import first.robot.config.TunerConstants;
 import first.robot.subsystems.CommandSwerveDrivetrain;
 import first.robot.subsystems.Intake;
@@ -40,10 +39,13 @@ public class RobotContainer {
                         new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
                         new PivotCommand(pivot, PivotCommand.Position.RETRACT),
                         Commands.run(() -> System.out.println("Intaking"))));
+
+        // fix
         NamedCommands.registerCommand(
                 "RollerPurge",
-                Commands.runOnce(() -> roller.spin(RollerConfig.ROLLER_MAX_CRUISE_VELOCITY), roller)
-                        .alongWith(Commands.run(() -> System.out.println("Roller Purging"))));
+                Commands.sequence(
+                        new RollerCommand(roller, RollerCommand.Position.REVERSE),
+                        Commands.run(() -> System.out.println("Purging Roller"))));
         autoChooser = AutoBuilder.buildAutoChooser();
         SmartDashboard.putData("Auto Mode", autoChooser);
 
@@ -61,16 +63,16 @@ public class RobotContainer {
 
         // Right Bumper = Intake ON/OFF toggle, then retracts pivot
         controller
-            .rightBumper()
-            .toggleOnTrue(Commands.sequence(
-                new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
-                new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
+                .rightBumper()
+                .toggleOnTrue(Commands.sequence(
+                        new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
+                        new PivotCommand(pivot, PivotCommand.Position.RETRACT)));
 
         // Y runs the outtake while held.
         controller
-            .y()
-            .whileTrue(new IntakeCommand(
-                intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
+                .y()
+                .whileTrue(new IntakeCommand(
+                        intake, IntakeCommand.Position.OUTTAKE)); // outtaking doesn't have the current autostow btw
 
         // Left Trigger runs the roller forward while held
         controller.leftTrigger().whileTrue(new RollerCommand(roller, RollerCommand.Position.FORWARD));
@@ -87,11 +89,15 @@ public class RobotContainer {
         // Left Bumper = Extend pivot HOLD
         controller.leftBumper().toggleOnTrue(new PivotCommand(pivot, PivotCommand.Position.EXTEND));
 
-        // Right Trigger = Carrot Box Intake
-        controller.rightTrigger().toggleOnTrue(Commands.parallel(
-            new PivotCommand(pivot, PivotCommand.Position.INTAKE),
-            new IntakeCommand(intake, IntakeCommand.Position.OUTTAKE)));
+        // Right Trigger = Carrot Box Intake HOLD
+        controller
+                .rightTrigger()
+                .onTrue(Commands.parallel(
+                        new PivotCommand(pivot, PivotCommand.Position.INTAKE),
+                        new IntakeCommand(intake, IntakeCommand.Position.OUTTAKE)));
 
+        // Up on the D-Pad = Retract pivot Toggle
+        controller.povUp().toggleOnTrue(new PivotCommand(pivot, PivotCommand.Position.RETRACT));
     }
 
     public Command getAutonomousCommand() {

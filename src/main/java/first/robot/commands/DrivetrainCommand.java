@@ -12,6 +12,8 @@ import first.robot.config.TunerConstants;
 import first.robot.subsystems.CommandSwerveDrivetrain;
 import java.util.function.DoubleSupplier;
 
+import javax.naming.spi.DirObjectFactory;
+
 @Logged
 public class DrivetrainCommand extends Command {
     public static enum Position {
@@ -70,6 +72,7 @@ public class DrivetrainCommand extends Command {
                 drivetrainState = "Teleop Drive";
                 break;
             default:
+                drivetrainState = "Stopped";
                 break;
         }
     }

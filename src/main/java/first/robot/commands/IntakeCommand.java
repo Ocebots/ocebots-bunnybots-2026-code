@@ -38,6 +38,7 @@ public class IntakeCommand extends Command {
                 intakeState = "Outtaking";
                 break;
             default:
+                intakeState = "Stopped";
                 break;
         }
     }
