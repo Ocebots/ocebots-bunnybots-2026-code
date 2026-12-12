@@ -35,20 +35,19 @@ public class RobotContainer {
 
         NamedCommands.registerCommand(
                 "intake",
-                Commands.sequence(
+                Commands.parallel(
                         new IntakeCommand(intake, IntakeCommand.Position.INTAKE),
                         new PivotCommand(pivot, PivotCommand.Position.RETRACT),
-                        Commands.run(() -> System.out.println("Intaking"))));
+                        Commands.print("Intaking")));
 
         // fix
         NamedCommands.registerCommand(
                 "RollerPurge",
-                Commands.sequence(
-                        new RollerCommand(roller, RollerCommand.Position.REVERSE),
-                        Commands.run(() -> System.out.println("Purging Roller"))));
+                Commands.parallel(
+                        new RollerCommand(roller, RollerCommand.Position.FORWARD), Commands.print("Purging")));
+
         autoChooser = AutoBuilder.buildAutoChooser();
         SmartDashboard.putData("Auto Mode", autoChooser);
-
         configureBindings();
     }
 
@@ -84,7 +83,7 @@ public class RobotContainer {
         controller.back().onTrue(Commands.runOnce(drivetrain::zeroPigeon));
 
         // A button resets the pivot encoder to zero
-        controller.a().onTrue(Commands.runOnce(pivot::zero));
+        controller.start().onTrue(Commands.runOnce(pivot::zero));
 
         // Left Bumper = Extend pivot HOLD
         controller.leftBumper().toggleOnTrue(new PivotCommand(pivot, PivotCommand.Position.EXTEND));

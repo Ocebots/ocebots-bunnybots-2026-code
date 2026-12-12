@@ -6,9 +6,9 @@ public class IntakeConfig {
     public static final double INTAKE_GEAR_RATIO = 2; // I think? the cad is missing a belt sprocket what ever thingy
 
     // Set
-    public static final double INTAKE_INTAKE_SPEED = 2;
+    public static final double INTAKE_INTAKE_SPEED = 5;
 
-    public static final double INTAKE_OUTTAKE_SPEED = 2;
+    public static final double INTAKE_OUTTAKE_SPEED = 5;
 
     public static final double INTAKE_CURRENT_LIMIT_STOP =
             30; // Toggle stow right before cutoff this needs tuning but i tink it will work :D

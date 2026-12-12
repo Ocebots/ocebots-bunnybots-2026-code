@@ -33,6 +33,7 @@ public class RollerCommand extends Command {
             case REVERSE:
                 subsystem.spin(-RollerConfig.ROLLER_SPIN_SPEED);
                 rollerState = "Reverse";
+                break;
             default:
                 rollerState = "Stopped";
                 break;

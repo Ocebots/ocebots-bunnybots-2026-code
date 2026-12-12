@@ -1,6 +1,7 @@
 package first.robot.commands;
 
 import edu.wpi.first.epilogue.Logged;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import first.robot.config.IntakeConfig;
 import first.robot.subsystems.Intake;
@@ -16,6 +17,8 @@ public class IntakeCommand extends Command {
     private IntakeCommand.Position pose;
 
     public static String intakeState = "Stopped";
+    private final Timer currentTimer = new Timer();
+    private boolean currentLimitReached = false;
 
     public IntakeCommand(Intake subsystem, IntakeCommand.Position pose) {
         this.pose = pose;
@@ -26,6 +29,9 @@ public class IntakeCommand extends Command {
 
     @Override
     public void initialize() {
+        currentTimer.reset();
+        currentTimer.stop();
+        currentLimitReached = false;
         switch (pose) {
                 // runs intake and stops it when it reaches a certain current draw
             case INTAKE:
@@ -46,13 +52,21 @@ public class IntakeCommand extends Command {
     @Override
     public void end(boolean interrupted) {
         subsystem.stop(); // i wonder what this does
+        intakeState = "Stopped";
     }
 
     @Override
     public boolean isFinished() {
         switch (pose) {
             case INTAKE:
-                return subsystem.getCurrentDraw() >= IntakeConfig.INTAKE_CURRENT_LIMIT_STOP;
+                if (!currentLimitReached && subsystem.getCurrentDraw() >= IntakeConfig.INTAKE_CURRENT_LIMIT_STOP) {
+
+                    currentLimitReached = true;
+                    currentTimer.start();
+                }
+
+                return currentLimitReached && currentTimer.hasElapsed(1.0);
+
             default:
                 return false;
         }
